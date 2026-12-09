@@ -76,6 +76,12 @@ Por padrão, só administradores acessam (permissões `local/emaillog:view` e `l
   - Cada tentativa vira uma nova linha ligada ao original ("Reenvio do #123").
   - Anexos não são reenviados.
 - **Alerta de falhas:** a cada 5 minutos, se houver ≥ *limite* falhas na *janela* (padrão: 10 falhas em 60 min), os administradores recebem uma notificação no sino do Moodle e por e-mail. É enviado no máximo um alerta por janela.
+- **Limite mensal de envios (plano contratado):** em *Configurações → Limite mensal de e-mails*, informe quantos e-mails o cliente contratou por mês (ex.: `10000`) e o percentual de aviso (padrão `80`).
+  - Conta **aceitos + falhas** (incluindo reenvios) desde o dia 1º do mês, às 00:00, no fuso horário do site.
+  - O relatório mostra uma barra de uso com o total, os aceitos, as falhas e os restantes. A barra fica verde, depois **amarela** ao atingir o percentual de aviso e **vermelha** ao atingir 100%.
+  - Os administradores recebem uma notificação (sino + e-mail) ao atingir o percentual de aviso e outra ao atingir 100%: no máximo 2 alertas por mês. A verificação roda a cada 15 minutos.
+  - O plugin só avisa, não bloqueia o envio.
+  - Os registros do mês atual nunca são apagados pela limpeza automática.
 - **Retenção:** apaga registros com mais de 90 dias (configurável) toda noite às 03:15.
 - **Privacidade (LGPD):** implementa a Privacy API (exportar e apagar os dados de um usuário).
 

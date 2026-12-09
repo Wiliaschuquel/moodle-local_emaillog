@@ -127,6 +127,38 @@ Last error: {$a->lasterror}
 Email log: {$a->url}';
 $string['alertsmall'] = '{$a->count} emails failed in the last {$a->minutes} minutes';
 
+// Monthly limit.
+$string['messageprovider:monthlyquota'] = 'Monthly email limit alert';
+$string['task_checkquota'] = 'Check the monthly email limit';
+$string['monthlyquota'] = 'Monthly email limit';
+$string['monthlyquota_desc'] = 'For plans with a contracted number of emails per month. Every logged email counts (accepted + failed, resends included), per calendar month in the site timezone. The report shows the usage bar and administrators get a notification (bell + email) at the warning percentage and again at 100%. Records of the current month are never deleted by the retention cleanup.';
+$string['monthlylimit'] = 'Contracted emails per month';
+$string['monthlylimit_desc'] = 'Example: 10000. 0 disables the monthly limit.';
+$string['monthlywarnpercent'] = 'Warn at (%)';
+$string['monthlywarnpercent_desc'] = 'Percentage of the monthly limit that triggers the first alert. The second alert is sent at 100%.';
+$string['quota_title'] = 'Monthly limit ({$a->month}):';
+$string['quota_usage'] = '{$a->total} of {$a->limit} emails ({$a->percent}%)';
+$string['quota_details'] = 'Accepted: {$a->sent} · Failed: {$a->failed} · Remaining: {$a->remaining}';
+$string['quota_warning'] = 'Warning: {$a->percent}% of the monthly limit has been used (alert at {$a->warnpercent}%).';
+$string['quota_exceeded'] = 'Monthly limit reached: {$a->total} of {$a->limit} contracted emails.';
+$string['quotawarning_subject'] = '[{$a->site}] {$a->percent}% of the monthly email limit used';
+$string['quotawarning_body'] = 'The platform has sent {$a->total} of the {$a->limit} contracted emails this month ({$a->percent}%).
+
+Accepted: {$a->sent}
+Failed: {$a->failed}
+Remaining: {$a->remaining}
+
+Email log: {$a->url}';
+$string['quotaexceeded_subject'] = '[{$a->site}] Monthly email limit reached ({$a->total} of {$a->limit})';
+$string['quotaexceeded_body'] = 'The platform reached the monthly email limit: {$a->total} of the {$a->limit} contracted emails ({$a->percent}%).
+
+Accepted: {$a->sent}
+Failed: {$a->failed}
+
+Moodle keeps sending emails; check the contract with your email provider.
+
+Email log: {$a->url}';
+
 // Privacy.
 $string['privacy:metadata:local_emaillog'] = 'Log of emails sent by Moodle.';
 $string['privacy:metadata:local_emaillog:userid'] = 'Recipient user.';

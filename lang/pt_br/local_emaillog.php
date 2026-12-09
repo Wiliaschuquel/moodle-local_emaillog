@@ -127,6 +127,38 @@ $string['alertbody'] = '{$a->count} e-mails não conseguiram sair do Moodle nos 
 Log de e-mails: {$a->url}';
 $string['alertsmall'] = '{$a->count} e-mails falharam nos últimos {$a->minutes} minutos';
 
+// Limite mensal.
+$string['messageprovider:monthlyquota'] = 'Alerta de limite mensal de e-mails';
+$string['task_checkquota'] = 'Verificar o limite mensal de e-mails';
+$string['monthlyquota'] = 'Limite mensal de e-mails';
+$string['monthlyquota_desc'] = 'Para planos com quantidade contratada de e-mails por mês. Todo e-mail registrado conta (aceitos + falhas, incluindo reenvios), por mês do calendário no fuso horário do site. O relatório mostra a barra de uso e os administradores recebem uma notificação (sino + e-mail) ao atingir o percentual de aviso e novamente ao chegar a 100%. Os registros do mês atual nunca são apagados pela limpeza automática.';
+$string['monthlylimit'] = 'E-mails contratados por mês';
+$string['monthlylimit_desc'] = 'Exemplo: 10000. 0 desativa o limite mensal.';
+$string['monthlywarnpercent'] = 'Avisar ao atingir (%)';
+$string['monthlywarnpercent_desc'] = 'Percentual do limite mensal que dispara o primeiro alerta. O segundo alerta é enviado em 100%.';
+$string['quota_title'] = 'Limite mensal ({$a->month}):';
+$string['quota_usage'] = '{$a->total} de {$a->limit} e-mails ({$a->percent}%)';
+$string['quota_details'] = 'Aceitos: {$a->sent} · Falhas: {$a->failed} · Restantes: {$a->remaining}';
+$string['quota_warning'] = 'Atenção: {$a->percent}% do limite mensal já foi usado (alerta em {$a->warnpercent}%).';
+$string['quota_exceeded'] = 'Limite mensal atingido: {$a->total} de {$a->limit} e-mails contratados.';
+$string['quotawarning_subject'] = '[{$a->site}] {$a->percent}% do limite mensal de e-mails usado';
+$string['quotawarning_body'] = 'A plataforma já enviou {$a->total} dos {$a->limit} e-mails contratados neste mês ({$a->percent}%).
+
+Aceitos: {$a->sent}
+Falhas: {$a->failed}
+Restantes: {$a->remaining}
+
+Log de e-mails: {$a->url}';
+$string['quotaexceeded_subject'] = '[{$a->site}] Limite mensal de e-mails atingido ({$a->total} de {$a->limit})';
+$string['quotaexceeded_body'] = 'A plataforma atingiu o limite mensal de e-mails: {$a->total} dos {$a->limit} e-mails contratados ({$a->percent}%).
+
+Aceitos: {$a->sent}
+Falhas: {$a->failed}
+
+O Moodle continua enviando e-mails; verifique o contrato com o seu provedor de e-mail.
+
+Log de e-mails: {$a->url}';
+
 // Privacidade.
 $string['privacy:metadata:local_emaillog'] = 'Registro dos e-mails enviados pelo Moodle.';
 $string['privacy:metadata:local_emaillog:userid'] = 'Usuário destinatário.';

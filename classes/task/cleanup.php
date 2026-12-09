@@ -44,7 +44,8 @@ class cleanup extends \core\task\scheduled_task {
             mtrace('local_emaillog: retention disabled, nothing deleted.');
             return;
         }
-        $before = time() - $days * DAYSECS;
+        // Never delete the current month: it is needed for the monthly limit count.
+        $before = min(time() - $days * DAYSECS, \local_emaillog\quota::month_start());
         $count = $DB->count_records_select('local_emaillog', 'timecreated < ?', [$before]);
         $DB->delete_records_select('local_emaillog', 'timecreated < ?', [$before]);
         mtrace("local_emaillog: deleted $count rows older than $days days.");

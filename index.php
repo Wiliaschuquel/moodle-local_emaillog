@@ -58,6 +58,49 @@ if (!logger::is_enabled()) {
     echo $OUTPUT->notification($str('loggingdisabled'), \core\output\notification::NOTIFY_WARNING);
 }
 
+// Monthly limit.
+if ($usage = \local_emaillog\quota::usage()) {
+    $fmt = function(int $n): string {
+        return number_format($n, 0, ',', '.');
+    };
+    $a = (object) [
+        'month' => $usage->month,
+        'total' => $fmt($usage->total),
+        'limit' => $fmt($usage->limit),
+        'percent' => $usage->percent,
+        'sent' => $fmt($usage->sent),
+        'failed' => $fmt($usage->failed),
+        'remaining' => $fmt($usage->remaining),
+        'warnpercent' => $usage->warnpercent,
+    ];
+    if ($usage->level === \local_emaillog\quota::LEVEL_EXCEEDED) {
+        $color = 'danger';
+        $message = $str('quota_exceeded', $a);
+    } else if ($usage->level === \local_emaillog\quota::LEVEL_WARNING) {
+        $color = 'warning';
+        $message = $str('quota_warning', $a);
+    } else {
+        $color = 'success';
+        $message = '';
+    }
+    $bar = html_writer::div('', "progress-bar bg-$color", [
+        'role' => 'progressbar',
+        'style' => 'width:' . min(100, $usage->percent) . '%',
+        'aria-valuenow' => min(100, $usage->percent),
+        'aria-valuemin' => 0,
+        'aria-valuemax' => 100,
+    ]);
+    $box = html_writer::div(html_writer::tag('strong', $str('quota_title', $a)) . ' ' .
+        html_writer::span($str('quota_usage', $a), 'ml-1'), 'mb-1');
+    $box .= html_writer::div($bar, 'progress mb-1', ['style' => 'height:12px']);
+    $box .= html_writer::div($str('quota_details', $a), 'small text-muted');
+    if ($message) {
+        $box .= html_writer::div($message, 'mt-2 font-weight-bold');
+    }
+    $boxclass = $message ? "alert alert-$color" : 'border rounded p-3';
+    echo html_writer::div($box, "$boxclass mb-3", $message ? ['role' => 'alert'] : []);
+}
+
 // Summary cards.
 $now = time();
 $cards = [

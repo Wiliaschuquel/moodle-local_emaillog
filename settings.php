@@ -50,6 +50,17 @@ if ($hassiteconfig) {
             get_string('retentiondays', 'local_emaillog'), get_string('retentiondays_desc', 'local_emaillog'),
             90, PARAM_INT));
 
+        $settings->add(new admin_setting_heading('local_emaillog/monthlyquota',
+            get_string('monthlyquota', 'local_emaillog'), get_string('monthlyquota_desc', 'local_emaillog')));
+
+        $settings->add(new admin_setting_configtext('local_emaillog/monthlylimit',
+            get_string('monthlylimit', 'local_emaillog'), get_string('monthlylimit_desc', 'local_emaillog'),
+            0, PARAM_INT));
+
+        $settings->add(new admin_setting_configtext('local_emaillog/monthlywarnpercent',
+            get_string('monthlywarnpercent', 'local_emaillog'), get_string('monthlywarnpercent_desc', 'local_emaillog'),
+            80, PARAM_INT));
+
         $settings->add(new admin_setting_heading('local_emaillog/alerts',
             get_string('alerts', 'local_emaillog'), ''));
 
