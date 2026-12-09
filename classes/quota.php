@@ -57,6 +57,35 @@ class quota {
     }
 
     /**
+     * Usage percentage from which the "buy more emails" button is shown (1-100).
+     *
+     * @return int
+     */
+    public static function upgrade_percent(): int {
+        $percent = get_config('local_emaillog', 'upgradepercent');
+        $percent = $percent === false ? 90 : (int) $percent;
+        return min(100, max(1, $percent));
+    }
+
+    /**
+     * WhatsApp link to buy more emails, with a prefilled message.
+     *
+     * @param \stdClass $a Usage values already formatted for display.
+     * @return \moodle_url|null null when no number is configured.
+     */
+    public static function whatsapp_url(\stdClass $a): ?\moodle_url {
+        $number = get_config('local_emaillog', 'whatsappnumber');
+        $number = preg_replace('/\D/', '', $number === false ? '' : (string) $number);
+        if ($number === '') {
+            return null;
+        }
+        $a = clone $a;
+        $a->site = format_string(get_site()->fullname);
+        $a->wwwroot = (new \moodle_url('/'))->out(false);
+        return new \moodle_url('https://wa.me/' . $number, ['text' => get_string('whatsappmessage', 'local_emaillog', $a)]);
+    }
+
+    /**
      * Start of the current calendar month, in the site timezone.
      *
      * @param int|null $now

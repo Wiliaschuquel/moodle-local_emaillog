@@ -97,6 +97,16 @@ if ($usage = \local_emaillog\quota::usage()) {
     if ($message) {
         $box .= html_writer::div($message, 'mt-2 font-weight-bold');
     }
+    // From the upgrade percentage on: button to buy more emails for the current month on WhatsApp.
+    if ($usage->percent >= \local_emaillog\quota::upgrade_percent() && ($wa = \local_emaillog\quota::whatsapp_url($a))) {
+        $box .= html_writer::div(
+            html_writer::link($wa, $str('buymore'), [
+                'class' => 'btn btn-success',
+                'target' => '_blank',
+                'rel' => 'noopener noreferrer',
+            ]) . html_writer::span($str('buymore_help'), 'small ml-2'),
+            'mt-2 d-flex flex-wrap align-items-center');
+    }
     $boxclass = $message ? "alert alert-$color" : 'border rounded p-3';
     echo html_writer::div($box, "$boxclass mb-3", $message ? ['role' => 'alert'] : []);
 }

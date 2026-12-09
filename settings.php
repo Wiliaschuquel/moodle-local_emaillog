@@ -61,6 +61,14 @@ if ($hassiteconfig) {
             get_string('monthlywarnpercent', 'local_emaillog'), get_string('monthlywarnpercent_desc', 'local_emaillog'),
             80, PARAM_INT));
 
+        $settings->add(new admin_setting_configtext('local_emaillog/upgradepercent',
+            get_string('upgradepercent', 'local_emaillog'), get_string('upgradepercent_desc', 'local_emaillog'),
+            90, PARAM_INT));
+
+        $settings->add(new admin_setting_configtext('local_emaillog/whatsappnumber',
+            get_string('whatsappnumber', 'local_emaillog'), get_string('whatsappnumber_desc', 'local_emaillog'),
+            '', '/^\+?[0-9 ()-]*$/'));
+
         $settings->add(new admin_setting_heading('local_emaillog/alerts',
             get_string('alerts', 'local_emaillog'), ''));
 

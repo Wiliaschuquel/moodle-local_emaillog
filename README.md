@@ -80,6 +80,7 @@ Por padrão, só administradores acessam (permissões `local/emaillog:view` e `l
   - Conta **aceitos + falhas** (incluindo reenvios) desde o dia 1º do mês, às 00:00, no fuso horário do site.
   - O relatório mostra uma barra de uso com o total, os aceitos, as falhas e os restantes. A barra fica verde, depois **amarela** ao atingir o percentual de aviso e **vermelha** ao atingir 100%.
   - Os administradores recebem uma notificação (sino + e-mail) ao atingir o percentual de aviso e outra ao atingir 100%: no máximo 2 alertas por mês. A verificação roda a cada 15 minutos.
+  - A partir de **90%** de uso (configurável), a barra mostra o botão **"Contratar mais envios pelo WhatsApp"**. Ele abre o WhatsApp do número configurado com uma mensagem pronta: nome e endereço da plataforma, uso atual e mês. Se o campo do número ficar vazio, o botão não aparece.
   - O plugin só avisa, não bloqueia o envio.
   - Os registros do mês atual nunca são apagados pela limpeza automática.
 - **Retenção:** apaga registros com mais de 90 dias (configurável) toda noite às 03:15.
